@@ -1,0 +1,30 @@
+# ─── Docker Compose for RAGather Local Services ──────────────────────────────
+# Provides a local SearXNG instance for privacy-respecting search.
+# Usage: docker-compose up -d
+
+version: "3.8"
+
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: ragather-searxng
+    ports:
+      - "8888:8080"
+    volumes:
+      - ./searxng-config:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8888/
+      - INSTANCE_NAME=RAGather Search
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    restart: unless-stopped
+    networks:
+      - ragather
+
+networks:
+  ragather:
+    driver: bridge

@@ -1,0 +1,16 @@
+[project]
+name = "ragather"
+version = "0.1.0"
+description = "Local-first multi-agent RAG extraction pipeline"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = [
+    "scout/tests",
+    "harvester/tests",
+    "architect/tests",
+    "curator/tests",
+    "exporter/tests",
+]
+pythonpath = ["."]
